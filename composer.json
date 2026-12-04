@@ -1,5 +1,5 @@
 {
-    "name": "rossinipaolo/ti-ext-giftcards",
+    "name": "avisaas/ti-ext-giftcards",
     "type": "tastyigniter-package",
     "description": "Multilingual Gift Card and Customer Wallet extension for TastyIgniter v4+ with custom card studio, printable QR/PNG cards, email delivery, and native cart/checkout integration.",
     "keywords": [
@@ -27,7 +27,8 @@
         "php": "^8.2",
         "tastyigniter/core": "^4.0",
         "tastyigniter/ti-ext-cart": "^4.0",
-        "tastyigniter/ti-ext-user": "^4.0"
+        "tastyigniter/ti-ext-user": "^4.0",
+        "avisaas/ti-ext-connector": "^1.3"
     },
     "autoload": {
         "psr-4": {
@@ -56,5 +57,8 @@
             "composer/installers": true
         },
         "sort-packages": true
+    },
+    "replace": {
+        "rossinipaolo/ti-ext-giftcards": "self.version"
     }
 }
