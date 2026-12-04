@@ -1,0 +1,60 @@
+{
+    "name": "rossinipaolo/ti-ext-giftcards",
+    "type": "tastyigniter-package",
+    "description": "Multilingual Gift Card and Customer Wallet extension for TastyIgniter v4+ with custom card studio, printable QR/PNG cards, email delivery, and native cart/checkout integration.",
+    "keywords": [
+        "tastyigniter",
+        "extension",
+        "gift-cards",
+        "giftcard",
+        "voucher",
+        "wallet",
+        "store-credit"
+    ],
+    "homepage": "https://github.com/rossinipaolo/ti-ext-giftcards",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Paolo Rossini",
+            "email": "tipaolorossiniweb@gmail.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/rossinipaolo/ti-ext-giftcards/issues",
+        "source": "https://github.com/rossinipaolo/ti-ext-giftcards"
+    },
+    "require": {
+        "php": "^8.2",
+        "tastyigniter/core": "^4.0",
+        "tastyigniter/ti-ext-cart": "^4.0",
+        "tastyigniter/ti-ext-user": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RossiniPaolo\\GiftCards\\": "src/"
+        }
+    },
+    "extra": {
+        "tastyigniter-extension": {
+            "code": "rossinipaolo.giftcards",
+            "name": "Gift Cards",
+            "icon": {
+                "class": "fa fa-gift",
+                "color": "#FFFFFF",
+                "backgroundColor": "#D97706"
+            },
+            "homepage": "https://github.com/rossinipaolo/ti-ext-giftcards"
+        },
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "sort-packages": true
+    }
+}
