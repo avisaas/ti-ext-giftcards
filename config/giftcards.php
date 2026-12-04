@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'asset_version' => '1.0.0',
+    'asset_version' => '1.1.0',
 
     'supported_locales' => [
         'en' => 'English',

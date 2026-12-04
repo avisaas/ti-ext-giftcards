@@ -266,6 +266,13 @@
             const badgeEl = studio.querySelector('[data-rpgc-preview-badge]');
             if (badgeEl) {
                 badgeEl.style.background = state.accent_color;
+                const hex = String(state.accent_color || '').replace('#', '');
+                if (hex.length === 6) {
+                    const r = parseInt(hex.slice(0, 2), 16);
+                    const g = parseInt(hex.slice(2, 4), 16);
+                    const b = parseInt(hex.slice(4, 6), 16);
+                    badgeEl.style.color = ((r * 299 + g * 587 + b * 114) / 1000) < 140 ? '#FFFFFF' : '#111827';
+                }
                 badgeEl.textContent = state.custom_badge || 'GIFT CARD';
             }
 
@@ -543,10 +550,24 @@
                     return;
                 }
 
-                // Update VisualBuilder header cart badge if present
+                // Update header cart badges (JetExpress + VisualBuilder)
                 document.querySelectorAll('.vb-nav-s-badge').forEach((badge) => {
                     if (data.cart_count !== undefined) badge.textContent = String(data.cart_count);
                 });
+                const jeCountEl = document.getElementById('jeHeaderCartCount');
+                const jeTotalEl = document.getElementById('jeHeaderCartTotal');
+                const jeCartBtn = document.getElementById('jeHeaderCartBtn');
+                if (jeCountEl && data.cart_count !== undefined) {
+                    jeCountEl.textContent = String(data.cart_count);
+                }
+                if (jeTotalEl && data.cart_total !== undefined) {
+                    jeTotalEl.textContent = String(data.cart_total);
+                }
+                if (jeCartBtn) {
+                    jeCartBtn.classList.remove('is-bouncing');
+                    void jeCartBtn.offsetWidth;
+                    jeCartBtn.classList.add('is-bouncing');
+                }
 
                 if (mode === 'checkout' && data.checkout_url) {
                     window.location.href = data.checkout_url;

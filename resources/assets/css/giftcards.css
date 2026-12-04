@@ -1,16 +1,107 @@
+/* Gift Cards Storefront Design System (Inherits theme tokens with clean fallbacks) */
+:root {
+    --rpgc-orange: var(--je-orange, #FF8000);
+    --rpgc-orange-hover: var(--je-orange-hover, #E66D00);
+    --rpgc-orange-soft: var(--je-orange-soft, #FFF4E5);
+    --rpgc-ink: var(--je-ink, #242E30);
+    --rpgc-muted: var(--je-muted, #5E6B6E);
+    --rpgc-surface: var(--je-surface, #FFFFFF);
+    --rpgc-sand: var(--je-sand, #F3EEE6);
+    --rpgc-cream: var(--je-cream, #FAF7F2);
+    --rpgc-border: var(--je-border, #E8E2D9);
+}
+
+.rpgc-hero-band {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F2 100%);
+    border-bottom: 1px solid var(--rpgc-border);
+    padding: 24px 0 22px;
+}
+
+.rpgc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--rpgc-orange-soft);
+    color: #C25900;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.rpgc-panel {
+    background: var(--rpgc-surface);
+    border: 1.5px solid var(--rpgc-border);
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(36, 46, 48, 0.05);
+    overflow: hidden;
+}
+
+.rpgc-section-block {
+    padding: 24px 26px;
+    border-bottom: 1px solid var(--rpgc-border);
+}
+
+.rpgc-section-block:last-child {
+    border-bottom: 0;
+}
+
+.rpgc-step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--rpgc-orange);
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
 .rpgc-sticky-preview {
     position: sticky;
-    top: 24px;
+    top: calc(var(--je-header-h, 68px) + 22px);
+}
+
+.rpgc-flip-switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #EFEAE0;
+    border: 1px solid rgba(36, 46, 48, 0.08);
+}
+
+.rpgc-flip-switch button {
+    border: 0 !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    color: var(--rpgc-muted) !important;
+    box-shadow: none !important;
+    transition: all 0.18s ease;
+}
+
+.rpgc-flip-switch button.active,
+.rpgc-flip-switch button.btn-dark {
+    background: var(--rpgc-surface) !important;
+    color: var(--rpgc-ink) !important;
+    box-shadow: 0 2px 6px rgba(36, 46, 48, 0.10) !important;
 }
 
 .rpgc-card-stage {
     position: relative;
     perspective: 1200px;
-    min-height: 268px;
+    min-height: 272px;
 }
 
 .rpgc-preview-face {
-    border-radius: 18px;
+    border-radius: 22px;
     transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     backface-visibility: hidden;
 }
@@ -18,23 +109,23 @@
 .rpgc-preview-front {
     position: relative;
     overflow: hidden;
-    padding: 24px;
-    min-height: 268px;
+    padding: 26px;
+    min-height: 272px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 22px 46px rgba(15, 23, 42, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 20px 44px rgba(36, 46, 48, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .rpgc-preview-back {
     position: absolute;
     inset: 0;
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #e2e8f0;
+    background: var(--rpgc-surface);
+    color: var(--rpgc-ink);
+    border: 1.5px solid var(--rpgc-border);
     padding: 24px;
-    box-shadow: 0 20px 42px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 18px 40px rgba(36, 46, 48, 0.14);
     transform: rotateY(180deg);
     opacity: 0;
     pointer-events: none;
@@ -68,7 +159,7 @@
     display: none;
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.42) 55%, rgba(15, 23, 42, 0.78) 100%);
+    background: linear-gradient(135deg, rgba(24, 30, 32, 0.78) 0%, rgba(24, 30, 32, 0.42) 55%, rgba(24, 30, 32, 0.78) 100%);
     z-index: 1;
 }
 
@@ -117,7 +208,7 @@
     justify-content: center;
     width: 30px;
     height: 30px;
-    border-radius: 8px;
+    border-radius: 9px;
     background: rgba(255, 255, 255, 0.16);
 }
 
@@ -135,7 +226,7 @@
     border-radius: 999px;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #111827;
 }
@@ -144,11 +235,11 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    opacity: 0.76;
+    opacity: 0.78;
 }
 
 .rpgc-val-amount {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 800;
     line-height: 1.1;
 }
@@ -163,7 +254,7 @@
 .rpgc-message {
     font-size: 13px;
     line-height: 1.45;
-    opacity: 0.9;
+    opacity: 0.92;
 }
 
 .rpgc-card-footer {
@@ -188,36 +279,98 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     padding: 6px 12px;
-    border-radius: 8px;
-    background: rgba(15, 23, 42, 0.56);
-    color: #ffffff;
+    border-radius: 9px;
+    background: rgba(20, 26, 28, 0.56);
+    color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.rpgc-perks-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.rpgc-perk-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--rpgc-surface);
+    border: 1px solid var(--rpgc-border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--rpgc-ink);
+}
+
+.rpgc-perk-pill i {
+    color: var(--rpgc-orange);
+}
+
+/* Single-Row Scrollable Category Filter Pills */
+.rpgc-cat-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.rpgc-cat-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.rpgc-cat-pills button {
+    white-space: nowrap;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    border: 1.5px solid var(--rpgc-border) !important;
+    background: var(--rpgc-surface) !important;
+    color: var(--rpgc-muted) !important;
+}
+
+.rpgc-cat-pills button:hover {
+    border-color: var(--rpgc-orange) !important;
+    color: var(--rpgc-ink) !important;
+}
+
+.rpgc-cat-pills button.active,
+.rpgc-cat-pills button.btn-dark {
+    background: var(--rpgc-ink) !important;
+    border-color: var(--rpgc-ink) !important;
+    color: #FFFFFF !important;
 }
 
 /* Template selector tiles */
 .rpgc-tpl-tile {
-    border: 2px solid #e2e8f0;
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 6px;
+    border: 1.5px solid var(--rpgc-border);
+    background: var(--rpgc-surface);
+    border-radius: 14px;
+    padding: 7px;
     cursor: pointer;
-    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .rpgc-tpl-tile:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    border-color: var(--rpgc-orange);
+    box-shadow: 0 8px 18px rgba(36, 46, 48, 0.08);
 }
 
 .rpgc-tpl-tile.is-selected {
-    border-color: #f59e0b;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    border-color: var(--rpgc-orange);
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, 0.2);
 }
 
 .rpgc-tpl-thumb {
     position: relative;
     height: 76px;
-    border-radius: 8px;
+    border-radius: 9px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -229,7 +382,7 @@
     inset: 0;
     background-size: cover;
     background-position: center;
-    opacity: 0.82;
+    opacity: 0.85;
 }
 
 .rpgc-tpl-badge {
@@ -237,18 +390,32 @@
     z-index: 2;
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 0.06em;
-    color: #111827;
-    padding: 2px 7px;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
     border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
 
 .rpgc-tpl-name {
-    font-size: 12px;
-    font-weight: 600;
-    color: #1e293b;
-    margin-top: 6px;
-    padding: 0 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--rpgc-ink);
+    margin-top: 7px;
+    padding: 0 3px;
+}
+
+.rpgc-customizer {
+    background: var(--rpgc-cream) !important;
+    border: 1.5px solid var(--rpgc-border) !important;
+    border-radius: 16px !important;
+}
+
+/* Preset Amount Chips & Qty */
+.rpgc-presets-wrap .btn {
+    border-radius: 999px !important;
+    padding: 7px 16px !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
 }
 
 /* Delivery mode cards */
@@ -267,19 +434,70 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 12px 8px;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #334155;
-    background: #ffffff;
-    transition: all 0.18s ease;
+    padding: 13px 10px;
+    border: 1.5px solid var(--rpgc-border);
+    border-radius: 14px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--rpgc-ink);
+    background: var(--rpgc-surface);
+    transition: all 0.16s ease;
     height: 100%;
+    gap: 4px;
+}
+
+.rpgc-mode-card:hover .rpgc-mode-body {
+    border-color: var(--rpgc-orange);
 }
 
 .rpgc-mode-card input:checked + .rpgc-mode-body {
-    border-color: #0d6efd;
-    background: rgba(13, 110, 253, 0.06);
-    color: #0d6efd;
+    border-color: var(--rpgc-orange);
+    background: var(--rpgc-orange-soft);
+    color: #C25900;
+    box-shadow: 0 0 0 2px rgba(255, 128, 0, 0.14);
+}
+
+/* Balance & Wallet */
+.rpgc-balance-card {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--rpgc-surface);
+    border: 1.5px solid var(--rpgc-border);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: 0 12px 32px rgba(36, 46, 48, 0.06);
+}
+
+.rpgc-wallet-hero {
+    background: linear-gradient(135deg, #242E30 0%, #161E20 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 575.98px) {
+    .rpgc-section-block {
+        padding: 18px 16px;
+    }
+
+    .rpgc-card-stage,
+    .rpgc-preview-front {
+        min-height: 235px;
+    }
+
+    .rpgc-preview-front {
+        padding: 18px;
+    }
+
+    .rpgc-val-amount {
+        font-size: 24px;
+    }
+
+    .rpgc-balance-card {
+        padding: 24px 18px;
+    }
 }
